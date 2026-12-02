@@ -7,4 +7,4 @@ game.pgn
 *.bin
 .venv
 .DS_Store
-.vscode/settings.json
+.vscode/*
