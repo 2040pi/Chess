@@ -6,3 +6,5 @@ game.pgn
 *.todo
 *.bin
 .venv
+.DS_Store
+.vscode/settings.json
