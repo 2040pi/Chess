@@ -1,5 +1,5 @@
 # Chess Engine
-A simple chess engine written byin Python.
+A simple chess engine written in Python.
 
 You can play it in three ways:
 1. Any UCI compatible GUI using [`uci.py`](docs/uci.md)
@@ -7,6 +7,9 @@ You can play it in three ways:
 3. A simple CLI interface in [`cli.py`](docs/cli.md)
 
 You can also get it to play against itself in a test mode using [`main.py`](docs/main.md)
+
+
+All instructions below are for **Linux** using the **Bash** shell. Commands may vary for other shells and operating systems.
 
 ## Installation
 1. Create and activate a virtual environment
