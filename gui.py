@@ -32,22 +32,22 @@ while not exit:
     highlightedSquares = {}
 
     if highlightedSqaure is not None:
-        highlightedSquares[highlightedSqaure] = "#ffff0080"
+        highlightedSquares[highlightedSqaure] = "#ffff0033"
 
     if board.is_check():
         checkedKingSquare = board.king(board.turn)
         if checkedKingSquare is not None:
-            highlightedSquares[checkedKingSquare] = "#ff000080"
+            highlightedSquares[checkedKingSquare] = "#ff000033"
 
     if board.ply() >= 1:
         prevMove = board.peek()
         # if prevMove is not None:
-        highlightedSquares[prevMove.from_square] = "#0436ff80"
-        highlightedSquares[prevMove.to_square] = "#0436ff80"
+        highlightedSquares[prevMove.from_square] = "#0436ff33"
+        highlightedSquares[prevMove.to_square] = "#0436ff33"
 
-    cairosvg.svg2png(chess.svg.board(board=board, coordinates=False, fill=highlightedSquares), write_to="board.png")
-    image = pygame.image.load("board.png")
-    iamge  = pygame.transform.scale(image, (2000, 2000))
+    # cairosvg.svg2png(chess.svg.board(board=board, coordinates=False, fill=highlightedSquares), write_to="board.png")
+    # image = pygame.image.load("board.png")
+    # iamge  = pygame.transform.scale(image, (2000, 2000))
 
     w, h = pygame.display.get_surface().get_size()
     shortSide = min(w, h)
@@ -66,6 +66,7 @@ while not exit:
             )
             button_rects.append(button_rect)
 
+    cairosvg.svg2png(chess.svg.board(board=board, coordinates=False, fill=highlightedSquares), write_to="board.png", output_height=shortSide)
     image = pygame.image.load("board.png")
     scaledImage = pygame.transform.scale(image, (shortSide, shortSide))
     position = (board_x, board_y)

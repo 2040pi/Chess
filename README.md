@@ -1,6 +1,38 @@
 # Chess Engine
-A simple chess engine written in Python.
+A simple chess engine written byin Python.
+
 You can play it in three ways:
-1. Any UCI compatible GUI using `uci.py`
-2. My custom GUI written using PYGame in `gui.py`
-3. A simple CLI interface in `cli.py`
+1. Any UCI compatible GUI using [`uci.py`](docs/uci.md)
+2. My custom GUI written using PyGame in [`gui.py`](docs/gui.md)
+3. A simple CLI interface in [`cli.py`](docs/cli.md)
+
+You can also get it to play against itself in a test mode using [`main.py`](docs/main.md)
+
+## Installation
+1. Create and activate a virtual environment
+```sh
+python -m venv .venv
+source .venv/bin/activate
+```
+2. Install requirements from `requirements.txt`
+```sh
+pip install -r requirements.txt
+```
+3. Test that the engine runs using `main.py`
+```sh
+python main.py
+```
+
+## Usage
+### With UCI
+The UCI interface allows the engine to be added to any chess GUI that uses the UCI interface.
+More information can be found in [uci.md](docs/uci.md)
+
+### With a custom PyGame GUI
+Note that the human player can only promote their pawn to a queen. Issue [#25](https://github.com/2040pi/Chess/issues/25) has been opened to resolve this problem.
+More information can be found in [gui.md](docs/gui.md)
+
+### In the terminal
+You can play the engine in the terminal using `cli.py`.
+I recommend using this with a physical board or an online analysis board.
+More information and instructions on how to input moves can be found in [cli.md](docs/cli.md)
