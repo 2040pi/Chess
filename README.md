@@ -39,3 +39,17 @@ More information can be found in [gui.md](docs/gui.md)
 You can play the engine in the terminal using `cli.py`.
 I recommend using this with a physical board or an online analysis board.
 More information and instructions on how to input moves can be found in [cli.md](docs/cli.md)
+
+## Documentation Index
+All documenation for this project is in the [docs](docs) folder. A full index of all files is below.
+- [README](README.md)
+- [attackedSquares](docs/attackedSquares.md)
+- [cli](docs/cli.md)
+- [engine](docs/engine.md)
+- [eval](docs/eval.md)
+- [gui](docs/gui.md)
+- [main](docs/main.md)
+- [minimax](docs/minimax.md)
+- [preorderMoves](docs/minimax.md)
+- [tables](docs/tables.md)
+- [uci](docs/uci.md)
