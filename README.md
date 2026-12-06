@@ -50,6 +50,7 @@ All documenation for this project is in the [docs](docs) folder. A full index of
 - [gui](docs/gui.md)
 - [main](docs/main.md)
 - [minimax](docs/minimax.md)
+- [pgnSave](docs/pgnSave.md)
 - [preorderMoves](docs/minimax.md)
 - [tables](docs/tables.md)
 - [uci](docs/uci.md)
