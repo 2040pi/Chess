@@ -5,6 +5,7 @@ import cairosvg
 import engine
 import random
 import pygame
+import pgnSave
 
 
 board = chess.Board()
@@ -79,9 +80,7 @@ while not exit:
         if not board.is_game_over():
             engine.makeMove(board)
             pygame.display.set_caption("Your Turn")
-            pgn = str(chess.pgn.Game.from_board(board))
-            with open("game.pgn", "w") as f:
-                f.write(pgn)
+            pgnSave.pgnSave(board)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -101,9 +100,7 @@ while not exit:
                             if move in board.legal_moves:
                                 board.push(move)
                                 pygame.display.set_caption("Computer's Turn")
-                                pgn = str(chess.pgn.Game.from_board(board))
-                                with open("game.pgn", "w") as f:
-                                    f.write(pgn)
+                                pgnSave.pgnSave(board)
                                 # print(move)
                                 
                             else:
@@ -111,9 +108,7 @@ while not exit:
                                 if move in board.legal_moves:
                                     board.push(move)
                                     pygame.display.set_caption("Computer's Turn")
-                                    pgn = str(chess.pgn.Game.from_board(board))
-                                    with open("game.pgn", "w") as f:
-                                        f.write(pgn)
+                                    pgnSave.pgnSave(board)
                                     # print(move)
 
                             startSquare = None

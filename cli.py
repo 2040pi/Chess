@@ -1,5 +1,5 @@
 import chess
-import chess.pgn
+import pgnSave
 import engine
 import random
 
@@ -35,6 +35,4 @@ while running:
                 else: print("Invalid Move")
                     
 
-pgn = str(chess.pgn.Game.from_board(board))
-with open("game.pgn", "w") as f:
-    f.write(pgn)
+pgnSave.pgnSave(board)

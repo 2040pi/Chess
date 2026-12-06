@@ -1,5 +1,5 @@
 import chess
-import chess.pgn
+import pgnSave  
 import engine
 import time
 import eval
@@ -38,9 +38,7 @@ while running:
         
         print("Board Eval = " + str(eval.eval(board)))
         
-        pgn = str(chess.pgn.Game.from_board(board))
-        with open("game.pgn", "w") as f:
-            f.write(pgn)        
+        pgnSave.pgnSave(board)     
         
         print("\n")
 
@@ -49,6 +47,4 @@ print(board)
 print("Longest Move Time = " + str(longestMoveTime) + "s")
 print("Average Move Time = " + str(moveTimeTotal/moveCount) + "s")
 
-pgn = str(chess.pgn.Game.from_board(board))
-with open("game.pgn", "w") as f:
-    f.write(pgn)
+pgnSave.pgnSave(board)
