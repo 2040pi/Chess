@@ -8,7 +8,6 @@ def attacked_squares(board: chess.Board, color: chess.Color):
     return attacked
 
 def weightedAttackedSquaresSum(board: chess.Board, color: chess.Color):
-    squareNames = chess.SQUARE_NAMES
     attackedSquaresList = []
     for i in range(64): attackedSquaresList.append(0)
 
