@@ -17,7 +17,7 @@ import chess
 import engine
 
 
-ENGINE_NAME = "Bobby Chess"
+ENGINE_NAME = "2040pi Chess Engine"
 SEARCH_DEPTH = 3  # engine.makeMove() currently searches a fixed depth of three.
 OUTPUT_LOCK = threading.Lock()
 board = chess.Board()

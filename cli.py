@@ -1,5 +1,5 @@
 import chess
-import chess.pgn
+import pgnSave
 import engine
 import random
 
@@ -17,6 +17,7 @@ while running:
         running = False
     else:
         if board.turn == computerTurn:
+            print("Thinking...")
             board = engine.makeMove(board) 
             prevMove = board.pop()
             print("Computer Move: " + str(prevMove))
@@ -29,12 +30,11 @@ while running:
             while not correctMoveEntered:
                 playerMove = input("Input your move: ")
                 # playerMove = chess.Move()
-                if chess.Move.from_uci(playerMove) in legalMoves:
+                if chess.Move.from_uci(playerMove.lower()) in legalMoves:
                     correctMoveEntered = True
-                    board.push(chess.Move.from_uci(playerMove))
+                    board.push(chess.Move.from_uci(playerMove.lower()))
+                    print(board)
                 else: print("Invalid Move")
                     
 
-pgn = str(chess.pgn.Game.from_board(board))
-with open("game.pgn", "w") as f:
-    f.write(pgn)
+pgnSave.pgnSave(board)

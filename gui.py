@@ -1,10 +1,10 @@
 import chess
 import chess.svg
-import chess.pgn
 import cairosvg
 import engine
 import random
 import pygame
+import pgnSave
 
 
 board = chess.Board()
@@ -12,6 +12,7 @@ board = chess.Board()
 pygame.init()
 
 computerPlayer = random.choice([True, False])
+boardOrientation = chess.BLACK if computerPlayer == chess.WHITE else chess.WHITE
 
 # CREATING screen
 screen = pygame.display.set_mode((400, 400), pygame.RESIZABLE)
@@ -31,23 +32,23 @@ exit = False
 while not exit:
     highlightedSquares = {}
 
-    if highlightedSqaure is not None:
-        highlightedSquares[highlightedSqaure] = "#ffff0080"
-
     if board.is_check():
         checkedKingSquare = board.king(board.turn)
         if checkedKingSquare is not None:
-            highlightedSquares[checkedKingSquare] = "#ff000080"
+            highlightedSquares[checkedKingSquare] = "#ff000033"
+
+    if highlightedSqaure is not None:
+            highlightedSquares[highlightedSqaure] = "#ffff0033"
 
     if board.ply() >= 1:
         prevMove = board.peek()
         # if prevMove is not None:
-        highlightedSquares[prevMove.from_square] = "#0436ff80"
-        highlightedSquares[prevMove.to_square] = "#0436ff80"
+        highlightedSquares[prevMove.from_square] = "#0436ff33"
+        highlightedSquares[prevMove.to_square] = "#0436ff33"
 
-    cairosvg.svg2png(chess.svg.board(board=board, coordinates=False, fill=highlightedSquares), write_to="board.png")
-    image = pygame.image.load("board.png")
-    iamge  = pygame.transform.scale(image, (2000, 2000))
+    # cairosvg.svg2png(chess.svg.board(board=board, coordinates=False, fill=highlightedSquares), write_to="board.png")
+    # image = pygame.image.load("board.png")
+    # iamge  = pygame.transform.scale(image, (2000, 2000))
 
     w, h = pygame.display.get_surface().get_size()
     shortSide = min(w, h)
@@ -64,8 +65,13 @@ while not exit:
                 buttonSize,
                 buttonSize,
             )
-            button_rects.append(button_rect)
+            if boardOrientation == chess.WHITE:
+                square = chess.square(j, 7 - i)
+            else:
+                square = chess.square(7 - j, i)
+            button_rects.append((button_rect, square))
 
+    cairosvg.svg2png(chess.svg.board(board=board, orientation=boardOrientation, coordinates=False, fill=highlightedSquares), write_to="board.png", output_height=shortSide)
     image = pygame.image.load("board.png")
     scaledImage = pygame.transform.scale(image, (shortSide, shortSide))
     position = (board_x, board_y)
@@ -78,19 +84,17 @@ while not exit:
         if not board.is_game_over():
             engine.makeMove(board)
             pygame.display.set_caption("Your Turn")
-            pgn = str(chess.pgn.Game.from_board(board))
-            with open("game.pgn", "w") as f:
-                f.write(pgn)
+            pgnSave.pgnSave(board)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             exit = True
         if board.turn != computerPlayer:
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                for button_rect in button_rects:
+                for button_rect, square in button_rects:
                     if button_rect.collidepoint(event.pos):
                         # print("Square " + str(button_rects.index(button_rect)) +" clicked!")
-                        highlightedSqaure = chess.SQUARES[button_rects.index(button_rect)]
+                        highlightedSqaure = square
                         if startSquare == None:
                             startSquare = highlightedSqaure
                         elif endSquare == None:
@@ -100,9 +104,7 @@ while not exit:
                             if move in board.legal_moves:
                                 board.push(move)
                                 pygame.display.set_caption("Computer's Turn")
-                                pgn = str(chess.pgn.Game.from_board(board))
-                                with open("game.pgn", "w") as f:
-                                    f.write(pgn)
+                                pgnSave.pgnSave(board)
                                 # print(move)
                                 
                             else:
@@ -110,16 +112,16 @@ while not exit:
                                 if move in board.legal_moves:
                                     board.push(move)
                                     pygame.display.set_caption("Computer's Turn")
-                                    pgn = str(chess.pgn.Game.from_board(board))
-                                    with open("game.pgn", "w") as f:
-                                        f.write(pgn)
+                                    pgnSave.pgnSave(board)
                                     # print(move)
 
                             startSquare = None
                             endSquare = None
 
         if board.is_checkmate():
-            pygame.display.set_caption("Game Over")
+            pygame.display.set_caption("Checkmate")
+        elif board.is_game_over():
+            pygame.display.set_caption("Draw")
 
                     # board.push(random.choice(list(board.legal_moves)))
 

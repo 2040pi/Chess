@@ -11,7 +11,7 @@ def makeMove(board: chess.Board):
         return board
     piece_count = len(board.piece_map())
     if piece_count <= 8 and len(legal_moves) <= 12:
-        depth = 10
+        depth = 7
     elif piece_count <= 12 and len(legal_moves) <= 18:
         depth = 5
     elif piece_count <= 16 and len(legal_moves) <= 24:
