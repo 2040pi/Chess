@@ -1,11 +1,6 @@
 import chess
 
-# These tables are in the format
-# [a8, b8, c8, d8, ... , h8]
-#
-
 # These tables are for BLACK. They must be flipped for WHITE
-# Tables here: https://github.com/VedantJoshi1409/Bitterfish/blob/main/src/Evaluation.java
 startPieceSquareTables = {
     chess.PAWN: [
         0, 0, 0, 0, 0, 0, 0, 0,
@@ -154,18 +149,10 @@ def flipTable(table):
     return flippedTable
 
 def blendTables(piece: chess.PieceType, flipped, board):
-    score = 0
-    for square in chess.SQUARES:
-        boardPiece = board.piece_at(square)
-        if boardPiece is not None:
-            value = pieceValues[boardPiece.piece_type]
-            score += value
+    pieceCount = board.occupied.bit_count()
 
-    progress = 1 - (score - 1600)/2400
-    if progress < 0:
-        progress = 0
-    elif progress > 1:
-        progress = 1
+    progress = 1.06667+pieceCount*-0.0333333
+
     startTable = startPieceSquareTables[piece]
     endTable = endPieceSquareTables[piece]
     newTable = []
