@@ -5,16 +5,13 @@ import attackedSquares
 infinity = 99999
 
 def eval(board: chess.Board):
-    if board.is_checkmate():
-        return -infinity if board.turn == chess.WHITE else infinity
     if board.is_game_over():
+        if board.is_checkmate():
+            return -infinity if board.turn == chess.WHITE else infinity
         return 0
 
     score = 0
-
-
-    for square in chess.SQUARES:
-        piece = board.piece_at(square)
+    for square, piece in board.piece_map().items():
         if piece is not None:
             value = tables.pieceValues[piece.piece_type]
             value += tables.blendTables(piece.piece_type, piece.color, board)[square]

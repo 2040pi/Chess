@@ -12,7 +12,7 @@ longestMoveTime = 0
 moveCount = 0
 moveTimeTotal = 0
 
-whiteExtraDepth = 1
+whiteExtraDepth = 0
 blackExtraDepth = 0
 
 
