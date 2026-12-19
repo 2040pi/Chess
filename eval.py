@@ -20,8 +20,7 @@ def eval(board: chess.Board):
             else:
                 score -= value
 
-    score += attackedSquares.weightedAttackedSquaresSum(board=board, color=chess.WHITE)*5
-    score -= attackedSquares.weightedAttackedSquaresSum(board=board, color=chess.BLACK)*5
+    score += attackedSquares.weightedAttackedSquaresDifference(board=board)*5
 
     score += board.is_check()*-20 if board.turn == chess.WHITE else board.is_check()*20
     score += -(board.occupied.bit_count() * 10) if board.turn else (board.occupied.bit_count() * 10) 
