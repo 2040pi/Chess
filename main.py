@@ -12,6 +12,10 @@ longestMoveTime = 0
 moveCount = 0
 moveTimeTotal = 0
 
+whiteExtraDepth = 0
+blackExtraDepth = 0
+
+
 running = True
 while running:
     if board.is_game_over():
@@ -25,7 +29,10 @@ while running:
         print("Legal Moves = " + str(len(list(board.legal_moves))))
         print("Pieces = " + str(len(board.piece_map())))
         startTime = time.time()
-        board = engine.makeMove(board) 
+        if board.turn:
+            board = engine.makeMove(board, extraDepth=whiteExtraDepth)
+        else:
+            board = engine.makeMove(board, extraDepth=blackExtraDepth)
         endTime = time.time()
         moveTimeTotal += endTime-startTime
         moveCount += 1

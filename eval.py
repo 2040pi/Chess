@@ -2,55 +2,47 @@ import chess
 import tables
 import attackedSquares
 
+infinity = 99999
+
 def eval(board: chess.Board):
-    if board.is_checkmate():
-        return -99999 if board.turn == chess.WHITE else 99999
-    if board.is_stalemate() or board.is_insufficient_material() or board.can_claim_draw():
+    if board.is_game_over():
+        if board.is_checkmate():
+            return -infinity if board.turn == chess.WHITE else infinity
         return 0
-    
-    #
-    # TODO - Add scoring for check
-    # TODO - Add scoring for controlling squares (More than opponent, prioritise centre) <--- Work on this now
-    #
 
     score = 0
-    for square in chess.SQUARES:
-        piece = board.piece_at(square)
+    for square, piece in board.piece_map().items():
         if piece is not None:
             value = tables.pieceValues[piece.piece_type]
+            value += tables.blendTables(piece.piece_type, piece.color, board)[square]
             if piece.color == chess.WHITE:
-                sqaureValue = tables.blendTables(piece.piece_type, True, board)[square]
                 score += value
-                score += sqaureValue
             else:
-                sqaureValue = tables.blendTables(piece.piece_type, False, board)[square]
                 score -= value
-                score -= sqaureValue
+
+    score += attackedSquares.weightedAttackedSquaresDifference(board=board)*5
 
     score += board.is_check()*-20 if board.turn == chess.WHITE else board.is_check()*20
-
-    # TODO - Make dependent on some sort of mask that values centre and opponent's side more
-    # Encourage attacking more squares
-    score += attackedSquares.weightedAttackedSquaresSum(board=board, color=chess.WHITE)*5
-    score -= attackedSquares.weightedAttackedSquaresSum(board=board, color=chess.BLACK)*5
-
-    #Dependent on colour
-    colorConditionsScore = 0
-
-    colorConditionsScore = - (board.occupied.bit_count() * 10)
-
-    # if board.move_stack:
-    #     lastMove = board.peek()
-    #     movedPiece = board.piece_at(lastMove.to_square)
-    #     if (board.fullmove_number <= 8 and movedPiece is not None and movedPiece.piece_type == chess.ROOK):
-    #         colorConditionsScore -= 200 - 25 * board.fullmove_number
-
-
-    colorConditionsScore += board.is_check()*20
-              
-    if board.turn == chess.BLACK:
-        score += colorConditionsScore
-    else:
-        score -= colorConditionsScore
+    score += -(board.occupied.bit_count() * 10) if board.turn else (board.occupied.bit_count() * 10) 
                 
     return score
+
+
+# import random
+# randomPositions = []
+# for i in range(30**3):
+#     board=chess.Board()
+#     moveDepth = random.randint(0, 50)
+#     for move in range(moveDepth):
+#         legalMoves = list(board.legal_moves)
+#         if len(legalMoves) > 0:
+#             board.push(random.choice(legalMoves))
+#     randomPositions.append(board)
+
+
+# import time
+# startTime = time.time()
+# for board in randomPositions:
+#     eval(board)
+# endTime = time.time()
+# print(endTime-startTime)
