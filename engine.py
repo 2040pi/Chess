@@ -20,6 +20,7 @@ def makeMove(board: chess.Board, extraDepth:int=0):
         # If the depth goes above 3 it is way too slow
         depth = 3+extraDepth
 
+
     isWhiteTurn = board.turn == chess.WHITE
     bestMove = minimax.minimax_root(depth, board, is_maximising_player=isWhiteTurn)
 

@@ -11,6 +11,8 @@ def eval(board: chess.Board):
         return 0
 
     score = 0
+
+
     for square in chess.SQUARES:
         piece = board.piece_at(square)
         if piece is not None:

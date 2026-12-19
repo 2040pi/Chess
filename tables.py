@@ -157,7 +157,7 @@ def blendTables(piece: chess.PieceType, flipped, board):
     endTable = endPieceSquareTables[piece]
     newTable = []
     for i in range(64):
-        newTable.append(startTable[i]*(1-progress)+endTable[i]*progress)
+        newTable.append(int(startTable[i]*(1-progress)+endTable[i]*progress))
     if flipped:
         newTable = flipTable(newTable)
     return newTable
