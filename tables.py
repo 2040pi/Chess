@@ -148,19 +148,33 @@ def flipTable(table):
         flippedTable.append(table[square])
     return flippedTable
 
-def blendTables(piece: chess.PieceType, flipped, board):
-    pieceCount = board.occupied.bit_count()
+blended_table_cache = {}
 
-    progress = 1.06667+pieceCount*-0.0333333
+def blendTables(piece, flipped, board):
+    piece_count = board.occupied.bit_count()
+    cache_key = (piece, flipped, piece_count)
 
-    startTable = startPieceSquareTables[piece]
-    endTable = endPieceSquareTables[piece]
-    newTable = []
-    for i in range(64):
-        newTable.append(int(startTable[i]*(1-progress)+endTable[i]*progress))
+    if cache_key in blended_table_cache:
+        return blended_table_cache[cache_key]
+
+    progress = 1.06667 + piece_count * -0.0333333
+
+    start_table = startPieceSquareTables[piece]
+    end_table = endPieceSquareTables[piece]
+
+    new_table = []
+    for square in range(64):
+        value = int(
+            start_table[square] * (1 - progress)
+            + end_table[square] * progress
+        )
+        new_table.append(value)
+
     if flipped:
-        newTable = flipTable(newTable)
-    return newTable
+        new_table = flipTable(new_table)
+
+    blended_table_cache[cache_key] = new_table
+    return new_table
 
 
 pieceValues = {
