@@ -1,10 +1,17 @@
 import chess
 import tables
 import attackedSquares
+import chess.polyglot
 
 infinity = 99999
 
+eval_cache = {}
+
 def eval(board: chess.Board):
+    board_hash = chess.polyglot.zobrist_hash(board)
+    if board_hash in eval_cache:
+        return eval_cache[board_hash]
+
     if board.is_game_over():
         if board.is_checkmate():
             return -infinity if board.turn == chess.WHITE else infinity
@@ -25,24 +32,5 @@ def eval(board: chess.Board):
     score += board.is_check()*-20 if board.turn == chess.WHITE else board.is_check()*20
     score += -(board.occupied.bit_count() * 10) if board.turn else (board.occupied.bit_count() * 10) 
                 
+    eval_cache[chess.polyglot.zobrist_hash(board)] = score
     return score
-
-
-# import random
-# randomPositions = []
-# for i in range(30**3):
-#     board=chess.Board()
-#     moveDepth = random.randint(0, 50)
-#     for move in range(moveDepth):
-#         legalMoves = list(board.legal_moves)
-#         if len(legalMoves) > 0:
-#             board.push(random.choice(legalMoves))
-#     randomPositions.append(board)
-
-
-# import time
-# startTime = time.time()
-# for board in randomPositions:
-#     eval(board)
-# endTime = time.time()
-# print(endTime-startTime)

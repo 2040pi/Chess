@@ -12,8 +12,8 @@ longestMoveTime = 0
 moveCount = 0
 moveTimeTotal = 0
 
-whiteExtraDepth = 0
-blackExtraDepth = 0
+whiteExtraDepth = 1
+blackExtraDepth = 1
 
 
 running = True
