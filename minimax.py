@@ -7,7 +7,7 @@ import chess.polyglot
 class MiniMaxSearcher:
     def __init__(self, depth=3):
         self.depth = depth
-        self.transposition_table = {}  # Key -> {depth, score, flag, best_move}
+        self.eval_cache = {}  # Key -> {depth, score, flag}
 
     def compute_hash(self, board):
         position_hash = chess.polyglot.zobrist_hash(board)
@@ -32,21 +32,21 @@ class MiniMaxSearcher:
 
     def minimax(self, depth, board, alpha, beta):
         board_hash = self.compute_hash(board)
-        tt_entry = self.transposition_table.get(board_hash)
+        cache_entry = self.eval_cache.get(board_hash)
         original_alpha = alpha
         original_beta = beta
 
-        if tt_entry and tt_entry['depth'] >= depth:
-             if tt_entry['flag'] == 'exact':
-                 return tt_entry['score']
-             elif tt_entry['flag'] == 'lowerbound': # Alpha
-                 alpha = max(alpha, tt_entry['score'])
-             elif tt_entry['flag'] == 'upperbound': # Beta
-                 beta = min(beta, tt_entry['score'])
+        if cache_entry and cache_entry['depth'] >= depth:
+            if cache_entry['flag'] == 'exact':
+                return cache_entry['score']
+            if cache_entry['flag'] == 'lowerbound':
+                alpha = max(alpha, cache_entry['score'])
+            elif cache_entry['flag'] == 'upperbound':
+                beta = min(beta, cache_entry['score'])
 
-             if alpha >= beta:
-                 return tt_entry['score']
-
+            if alpha >= beta:
+                return cache_entry['score']
+            
         is_maximising_player = board.turn == chess.WHITE
         # If the board is a checkmate, then return +-infinity as this is the worst/best move available
         if board.is_checkmate():
@@ -54,33 +54,30 @@ class MiniMaxSearcher:
                 score = -1000000
             else:
                 score = 1000000
-            self.transposition_table[board_hash] = {
+            self.eval_cache[board_hash] = {
                 'depth': depth,
                 'score': score,
                 'flag': 'exact',
-                'best_move': None,
             }
             return score
 
         # If the game is over in any other way, usually a draw, then return 0
         if board.is_game_over():
             score = 0
-            self.transposition_table[board_hash] = {
+            self.eval_cache[board_hash] = {
                 'depth': depth,
                 'score': score,
                 'flag': 'exact',
-                'best_move': None,
             }
             return score
 
         # If the algorithm is at the bottom of the tree, then just return the board's evaluation
         if depth == 0:
             score = eval.eval(board)
-            self.transposition_table[board_hash] = {
+            self.eval_cache[board_hash] = {
                 'depth': depth,
                 'score': score,
                 'flag': 'exact',
-                'best_move': None,
             }
             return score
 
@@ -89,11 +86,10 @@ class MiniMaxSearcher:
         legal_moves = preorderMoves.orderedMoves(board)
         if not legal_moves:
             score = 0
-            self.transposition_table[board_hash] = {
+            self.eval_cache[board_hash] = {
                 'depth': depth,
                 'score': score,
                 'flag': 'exact',
-                'best_move': None,
             }
             return score
 
@@ -136,11 +132,10 @@ class MiniMaxSearcher:
         else:
             flag = 'exact'
 
-        self.transposition_table[board_hash] = {
+        self.eval_cache[board_hash] = {
             'depth': depth,
             'score': stored_score,
             'flag': flag,
-            'best_move': best_move,
         }
         return stored_score
 
@@ -156,13 +151,6 @@ class MiniMaxSearcher:
         # If there are no legal moves then stop
         if not legal_moves:
             return None
-
-        board_hash = self.compute_hash(board)
-        tt_entry = self.transposition_table.get(board_hash)
-        if tt_entry and tt_entry.get('best_move') in legal_moves:
-            tt_move = tt_entry['best_move']
-            legal_moves.remove(tt_move)
-            legal_moves.insert(0, tt_move)
 
         # Setup MiniMax variables
         best_score = -1000000 if is_maximising_player else 1000000
@@ -185,13 +173,5 @@ class MiniMaxSearcher:
             if (is_maximising_player and score > best_score) or (not is_maximising_player and score < best_score):
                 best_score = score
                 best_move = move
-
-        if best_move is not None:
-            self.transposition_table[board_hash] = {
-                'depth': self.depth,
-                'score': best_score,
-                'flag': 'exact',
-                'best_move': best_move,
-            }
 
         return best_move
