@@ -84,7 +84,7 @@ while not exit:
         if not board.is_game_over():
             engine.makeMove(board)
             pygame.display.set_caption("Your Turn")
-            pgnSave.pgnSave(board)
+            pgnSave.pgnSave(board, not computerPlayer)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -104,7 +104,7 @@ while not exit:
                             if move in board.legal_moves:
                                 board.push(move)
                                 pygame.display.set_caption("Computer's Turn")
-                                pgnSave.pgnSave(board)
+                                pgnSave.pgnSave(board, not computerPlayer)
                                 # print(move)
                                 
                             else:
@@ -112,7 +112,7 @@ while not exit:
                                 if move in board.legal_moves:
                                     board.push(move)
                                     pygame.display.set_caption("Computer's Turn")
-                                    pgnSave.pgnSave(board)
+                                    pgnSave.pgnSave(board, not computerPlayer)
                                     # print(move)
 
                             startSquare = None
