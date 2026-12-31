@@ -45,7 +45,7 @@ while running:
         
         print("Board Eval = " + str(eval.eval(board)))
         
-        pgnSave.pgnSave(board)     
+        pgnSave.pgnSave(board, None)     
         
         print("\n")
 

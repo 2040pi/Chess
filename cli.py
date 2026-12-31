@@ -37,4 +37,4 @@ while running:
                 else: print("Invalid Move")
                     
 
-pgnSave.pgnSave(board)
+pgnSave.pgnSave(board, not computerTurn)
